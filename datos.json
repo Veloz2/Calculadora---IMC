@@ -1,0 +1,16 @@
+{
+  "usuarios" : [ {
+    "edad" : 15,
+    "sexo" : "Masculino",
+    "altura" : 2.25,
+    "user" : "d123",
+    "password" : "12345",
+    "userName" : "Daniel",
+    "historial" : [ {
+      "peso" : 300.0,
+      "resultado" : 59.25925925925926,
+      "fecha" : "09/03/2026 23:53",
+      "categoria" : "Obesidad"
+    } ]
+  } ]
+}

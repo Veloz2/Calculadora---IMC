@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Registro</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<main class="login-container">
+    <div class="login-card">
+
+        <header class="login-header">
+            <h1>Registro</h1>
+        </header>
+
+        <div th:if="${error}" class="alert error" th:text="${error}"
+             role="alert" aria-live="assertive"></div>
+
+        <form th:action="@{/registro}" method="post" class="login-form" novalidate>
+
+            <div class="form-control">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre"
+                       placeholder="Ejemplo: Daniel Diaz" required/>
+            </div>
+
+            <div class="form-control">
+                <label for="user">Nombre de usuario</label>
+                <input type="text" id="user" name="user"
+                       placeholder="dan123" required autofocus/>
+            </div>
+
+            <div class="form-control">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password"
+                       placeholder="••••••••"
+                       autocomplete="new-password" required/>
+            </div>
+
+            <div class="form-control">
+                <label for="edad">Edad</label>
+                <input type="number" id="edad" name="edad"
+                       placeholder="25" min="15" max="120" required/>
+            </div>
+
+            <div class="form-control">
+                <label for="sexo">Sexo</label>
+                <select id="sexo" name="sexo" required>
+                    <option value="">Seleccionar...</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label for="altura">Altura (metros)</label>
+                <input type="number" id="altura" name="altura"
+                       placeholder="1.75" step="0.01" min="1.0" max="2.5" required/>
+            </div>
+
+            <button type="submit" class="btn-main">Crear cuenta</button>
+        </form>
+
+        <footer class="login-footer">
+            <p>¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+        </footer>
+
+    </div>
+</main>
+
+</body>
+</html>

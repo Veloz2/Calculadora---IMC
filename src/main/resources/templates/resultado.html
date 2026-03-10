@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>IMC — Resultado</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <style>
+        body {
+            height: auto;
+            min-height: 100vh;
+            display: block;
+            padding: 0;
+        }
+
+        /* NAVBAR */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .topbar .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .topbar .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .topbar .nav-links a {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .topbar .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .topbar .nav-links .btn-logout {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* MAIN */
+        .app-main {
+            max-width: 480px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        /* RESULTADO */
+        .result-card {
+            text-align: center;
+            padding: 48px 0 40px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 32px;
+        }
+
+        .result-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .result-value {
+            font-size: 72px;
+            font-weight: 600;
+            letter-spacing: -3px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .result-cat {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        /* Colores por categoría */
+        .result-value.bajo     { color: #3b82f6; }
+        .result-value.normal   { color: #16a34a; }
+        .result-value.sobrepeso{ color: #f59e0b; }
+        .result-value.obesidad { color: #dc2626; }
+
+        .result-meta {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        /* ESCALA */
+        .scale-bar {
+            display: flex;
+            border-radius: 4px;
+            overflow: hidden;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .scale-segment {
+            flex: 1;
+            padding: 8px 4px;
+            line-height: 1.4;
+            color: white;
+            font-weight: 500;
+        }
+
+        .bajo-bg     { background-color: #3b82f6; }
+        .normal-bg   { background-color: #16a34a; }
+        .sobre-bg    { background-color: #f59e0b; }
+        .obeso-bg    { background-color: #dc2626; }
+
+        /* ACCIONES */
+        .action-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            background: transparent;
+            border: 1.5px solid var(--border-color);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+        }
+
+        .btn-primary-link {
+            flex: 1;
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: white;
+            background: var(--accent);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary-link:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="topbar">
+    <span class="logo">IMC</span>
+    <div class="nav-links">
+        <a th:href="@{/menu}">Menú</a>
+        <a th:href="@{/historial}">Historial</a>
+        <a th:href="@{/logout}" class="btn-logout">Cerrar sesión</a>
+    </div>
+</nav>
+
+<main class="app-main">
+
+    <div class="result-card">
+        <p class="result-label">Tu IMC es</p>
+        <p class="result-value"
+           th:classappend="${registro.resultado < 18.5} ? 'bajo' :
+                           (${registro.resultado < 25} ? 'normal' :
+                           (${registro.resultado < 30} ? 'sobrepeso' : 'obesidad'))"
+           th:text="${#numbers.formatDecimal(registro.resultado, 1, 2)}">00.00</p>
+        <p class="result-cat" th:text="${registro.categoria}">Categoría</p>
+
+        <div class="result-meta">
+            <span>Peso: <strong th:text="${registro.peso} + ' kg'"></strong></span>
+            <span>Fecha: <strong th:text="${#temporals.format(registro.fecha, 'dd/MM/yyyy HH:mm')}"></strong></span>
+        </div>
+
+        <div class="scale-bar">
+            <div class="scale-segment bajo-bg">Bajo peso<br/>&lt;18.5</div>
+            <div class="scale-segment normal-bg">Normal<br/>18.5–24.9</div>
+            <div class="scale-segment sobre-bg">Sobrepeso<br/>25–29.9</div>
+            <div class="scale-segment obeso-bg">Obesidad<br/>≥30</div>
+        </div>
+    </div>
+
+    <div class="action-row">
+        <form th:action="@{/calcular}" method="post" class="login-form" novalidate="novalidate">
+        <a th:href="@{/historial}" class="btn-primary-link">Ver historial</a>
+    </div>
+
+</main>
+
+</body>
+</html>

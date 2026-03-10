@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>IMC — Historial</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <style>
+        body {
+            height: auto;
+            min-height: 100vh;
+            display: block;
+            padding: 0;
+        }
+
+        /* NAVBAR */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .topbar .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .topbar .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .topbar .nav-links a {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .topbar .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .topbar .nav-links .btn-logout {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* MAIN */
+        .app-main {
+            max-width: 720px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 32px;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            font-size: 14px;
+            color: var(--text-secondary);
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .empty-state a {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* TABLA */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .data-table thead tr {
+            border-bottom: 1.5px solid var(--text-primary);
+        }
+
+        .data-table th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            padding: 0 0 12px;
+        }
+
+        .data-table td {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-bajo     { background: #eff6ff; color: #3b82f6; }
+        .badge-normal   { background: #f0fdf4; color: #16a34a; }
+        .badge-sobre    { background: #fffbeb; color: #f59e0b; }
+        .badge-obeso    { background: #fef2f2; color: #dc2626; }
+
+        /* BOTÓN VOLVER */
+        .btn-back {
+            display: inline-block;
+            margin-top: 32px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .btn-back:hover {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="topbar">
+    <span class="logo">IMC</span>
+    <div class="nav-links">
+        <a th:href="@{/menu}">Menú</a>
+        <a th:href="@{/logout}" class="btn-logout">Cerrar sesión</a>
+    </div>
+</nav>
+
+<main class="app-main">
+
+    <h2 class="page-title">Historial de <span th:text="${usuario.userName}"></span></h2>
+
+    <div th:if="${usuario.historial == null or usuario.historial.isEmpty()}" class="empty-state">
+        <p>Aún no tienes registros. <a th:href="@{/menu}">Calcula tu primer IMC</a></p>
+    </div>
+
+    <div th:if="${usuario.historial != null and !usuario.historial.isEmpty()}">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Fecha</th>
+                    <th>Peso (kg)</th>
+                    <th>IMC</th>
+                    <th>Categoría</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="r, stat : ${usuario.historial}">
+                    <td th:text="${stat.count}"></td>
+                    <td th:text="${#temporals.format(r.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${r.peso}"></td>
+                    <td th:text="${#numbers.formatDecimal(r.resultado, 1, 2)}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${r.resultado < 18.5} ? 'badge-bajo' :
+                                             (${r.resultado < 25} ? 'badge-normal' :
+                                             (${r.resultado < 30} ? 'badge-sobre' : 'badge-obeso'))"
+                              th:text="${r.categoria}">
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a th:href="@{/menu}" class="btn-back">← Volver al menú</a>
+
+</main>
+
+</body>
+</html>
